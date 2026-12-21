@@ -1,0 +1,14 @@
+SIMPLE TODO List ob flask python
+
+Run 
+```bash
+source venv/bin/activate;
+pip install -r requirements.txt;
+python3 app.py PORT=1234;
+```
+Struct
+TODO-list/
+├── app.py
+├── requirements.txt
+└── templates/
+    └── index.html
