@@ -1,14 +1,16 @@
-SIMPLE TODO List ob flask python
+# SIMPLE TODO List ob flask python
 
-Run 
+## Run 
 ```bash
 source venv/bin/activate;
 pip install -r requirements.txt;
 python3 app.py PORT=1234;
 ```
-Struct
+## Struct
+```text
 TODO-list/
 ├── app.py
 ├── requirements.txt
 └── templates/
     └── index.html
+```

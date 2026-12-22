@@ -7,13 +7,18 @@
 </head>
 <body>
     <form action="/submit_todo" method="post">
-        <input name="TODO">
+        <input name="TODO" placeholder="Новая задча">
         <input type="submit" value="Добавить">
 
     </form>
 
     {% for task in tasks %}
+    <div>
         Задача №{{loop.index}}: {{task}}
+        <form action="/delete_todo/{{loop.index0}}" method="post" style="display:inline;">
+            <button type="submit">Удалить</button>
+        </form>
+    </div>
     {% endfor %}
 </body>
 </html>
