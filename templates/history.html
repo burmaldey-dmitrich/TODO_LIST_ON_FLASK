@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>История</title>
+</head>
+<body>
+    {% if hist %}
+        <table>
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>Задача</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in hist%}
+                        <tr>
+                            {% for value in log.values() %}
+                            <td>{{ value }}</td>
+                            {% endfor %}
+                        </tr>
+
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+    <p>История пуста</p>
+    {% endif %}
+</body>
+</html>

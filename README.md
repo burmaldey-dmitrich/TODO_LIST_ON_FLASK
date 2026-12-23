@@ -1,4 +1,4 @@
-# SIMPLE TODO List ob flask python
+# SIMPLE TODO List on flask python
 
 ## Run 
 ```bash
@@ -12,5 +12,8 @@ TODO-list/
 ├── app.py
 ├── requirements.txt
 └── templates/
-    └── index.html
+    ├── index.html
+    └── history.html
 ```
+
+## Next step - Auth

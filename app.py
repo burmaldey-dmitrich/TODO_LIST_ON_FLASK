@@ -8,25 +8,45 @@ for arg in sys.argv[1:]:
 
 app = flask.Flask(__name__)
 tasks = []
-
-
+history_list = []
+'''
+action_id task_name action
+'''
 @app.route('/')
 def index():
     return flask.render_template('index.html', tasks = tasks)
 
 @app.route('/submit_todo', methods = ['POST'])
 def add_TODO():
-    global tasks
     todo = flask.request.form['TODO']
-    if todo: tasks.append(todo)
+    if todo:
+        tasks.append(todo)
+        log = {
+            'action_id': len(history_list) + 1,
+            'task_name': todo,
+            'action': '+',
+        }
+        history_list.append(log)
     return flask.redirect(flask.url_for('index'))
 
 @app.route('/delete_todo/<int:id>', methods = ['POST'])
 def delete(id: int):
-    global tasks
 
-    if 0 <= id < len(tasks): tasks.pop(id)
+
+    if 0 <= id < len(tasks):
+        log = {
+            'action_id': len(history_list) + 1,
+            'task_name': tasks[id],
+            'action': '-',
+        }
+        history_list.append(log)
+        tasks.pop(id)
+
     return flask.redirect(flask.url_for('index'))
+
+@app.route('/history', methods = ['POST', 'GET'])
+def history():
+    return flask.render_template('history.html', hist = history_list)
 
 
 
