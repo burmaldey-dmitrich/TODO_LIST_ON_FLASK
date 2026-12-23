@@ -11,6 +11,8 @@ python3 app.py PORT=1234;
 TODO-list/
 ├── app.py
 ├── requirements.txt
+├── static/
+    └── music.mp3
 └── templates/
     ├── index.html
     └── history.html
